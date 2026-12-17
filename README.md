@@ -1,6 +1,6 @@
 # Reinforcement Learning for Traffic Signal Control
 
-We train a deep Q-network (DQN) to reduce waiting time at a simulated intersection and compare the DQN with two baseline methods: a fixed-time signal and a rule that prioritizes the longer queue. It also explores whether learning more frequently from recent experience helps the DQN adapt to changing traffic patterns.
+This project uses a Deep Q-Network (DQN) to optimize traffic signals and reduce vehicle waiting time at a simulated intersection. It compares the DQN against two baseline methods: fixed-time control and longest-queue-first control. It also evaluates whether more frequent learning from recent experience improves adaptation to changing traffic patterns.
 
 ## How the signal learns
 
