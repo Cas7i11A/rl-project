@@ -1,0 +1,145 @@
+{
+  "checkpoint": 125,
+  "traffic_seed": 3103,
+  "condition": "reversal",
+  "arrivals": "c208028291ad5bb1812c43e0417830f0483dd0ce318c2d53b03f5d9bc4533430",
+  "tests": [
+    "2a69f90d4e662fdc0d2b411704445e4af184d4810a160ccc8dddb1bd5dd152bb",
+    "6945b119ec5376a7232cf3578969246886de315ea61b78281f580514603c80b4",
+    "6061279230cdb3086dd165052dddea752d85861f2ce6e0ef31031df9eb767feb"
+  ],
+  "rows": [
+    {
+      "arm": "frozen",
+      "delay": 16015,
+      "queue": 6.406,
+      "switches": 132,
+      "served": 1653,
+      "updates": 0,
+      "draws": 0,
+      "fresh": 0,
+      "fresh_share": null,
+      "loss": null,
+      "decay": null,
+      "shift": 0.42702722581542635,
+      "test_delays": [
+        15908,
+        15098,
+        14539
+      ],
+      "test_queue": 6.072666666666667,
+      "changed": 0,
+      "probe_size": 682
+    },
+    {
+      "arm": "uniform",
+      "delay": 15150,
+      "queue": 6.06,
+      "switches": 134,
+      "served": 1653,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 368,
+      "fresh_share": 0.0115,
+      "loss": 0.21083180451393124,
+      "decay": 0.0,
+      "shift": 0.42702722581542635,
+      "test_delays": [
+        16275,
+        14757,
+        14414
+      ],
+      "test_queue": 6.059466666666666,
+      "changed": 68,
+      "probe_size": 682
+    },
+    {
+      "arm": "fixed",
+      "delay": 14981,
+      "queue": 5.9924,
+      "switches": 135,
+      "served": 1653,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 1242,
+      "fresh_share": 0.0388125,
+      "loss": 0.2097520458996296,
+      "decay": 3.0,
+      "shift": 0.42702722581542635,
+      "test_delays": [
+        14961,
+        13918,
+        14181
+      ],
+      "test_queue": 5.741333333333333,
+      "changed": 100,
+      "probe_size": 682
+    },
+    {
+      "arm": "adaptive",
+      "delay": 16026,
+      "queue": 6.4104,
+      "switches": 139,
+      "served": 1655,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 1587,
+      "fresh_share": 0.04959375,
+      "loss": 0.20590363128483294,
+      "decay": 4.371880815573451,
+      "shift": 0.42702722581542635,
+      "test_delays": [
+        14957,
+        14248,
+        14440
+      ],
+      "test_queue": 5.819333333333334,
+      "changed": 134,
+      "probe_size": 682
+    },
+    {
+      "arm": "fixed_high",
+      "delay": 15231,
+      "queue": 6.0924,
+      "switches": 124,
+      "served": 1654,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 8918,
+      "fresh_share": 0.2786875,
+      "loss": 0.19762357488274576,
+      "decay": 27.724500928000328,
+      "shift": 0.42702722581542635,
+      "test_delays": [
+        16175,
+        15026,
+        14372
+      ],
+      "test_queue": 6.0764,
+      "changed": 221,
+      "probe_size": 682
+    },
+    {
+      "arm": "adaptive_high",
+      "delay": 15159,
+      "queue": 6.0636,
+      "switches": 131,
+      "served": 1653,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 4709,
+      "fresh_share": 0.14715625,
+      "loss": 0.20132844294607638,
+      "decay": 15.151026716059118,
+      "shift": 0.42702722581542635,
+      "test_delays": [
+        14887,
+        14373,
+        14249
+      ],
+      "test_queue": 5.8012,
+      "changed": 148,
+      "probe_size": 682
+    }
+  ]
+}

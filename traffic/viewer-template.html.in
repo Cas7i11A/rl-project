@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should the signal switch?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#152e41;font:16px/1.45 "DejaVu Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,96%);margin:26px auto}header,section,.between,.lane,.metrics{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-1.1px;line-height:1.2;margin:7px 0}
+small,.muted,footer{color:#4e6575;font-size:13px}p{margin:6px 0}strong{color:#00685e}b{font-weight:700}
+.kicker{color:#00685e;text-transform:uppercase;font-weight:bold;font-size:12px;letter-spacing:1.7px}
+.panel,article{background:white;border:1px solid #d9e4e6;border-radius:14px;padding:18px 22px;margin:14px 0}
+section{align-items:stretch;gap:16px}article{width:50%;margin:0;border-top:4px solid #00796c}article+article{border-top-color:#b85b24}
+button,select{font:inherit;font-weight:600;color:#16384a;background:white;border:1px solid #b6c7cd;border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover{background:#eef5f5}#play{min-width:90px;color:white;background:#00685e}input{width:100%;cursor:pointer;accent-color:#00796c}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#time{font-weight:600;margin-left:auto}#arrival{font-size:14px}
+.strip{height:14px;flex:1;background:#eef2f3;border-radius:4px;overflow:hidden}.fill{height:100%;background:#087e74}
+article+article .fill{background:#b85b24}.lane{margin:10px 0}.lane span{width:56px;font-size:14px}.lane b{min-width:33px;text-align:right}
+.light{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#d86553}.go{background:#008350}
+.choice{background:#edf5f4;color:#00685e;font-weight:700;padding:5px 12px;border-radius:20px}.box{min-height:69px;padding:10px 0}
+.metrics{border-top:1px solid #dfe8ea;padding-top:9px}.metrics b{display:block;font-size:19px}
+svg{display:block;width:100%;height:auto;margin-top:6px}footer{margin-top:15px;padding-bottom:20px}
+@media(max-width:760px){header,section,.between{align-items:stretch;flex-direction:column}article{width:100%}.panel,article{padding:14px}#time{width:100%}.metrics{gap:5px}.metrics b{font-size:16px}select{max-width:100%}}
+</style>
+<main>
+<header><div><div class="kicker">Reinforcement learning · Single intersection</div><h1>When should the signal switch?</h1>
+<p>Compare two controllers on the same arrivals. Each decision lasts five seconds.</p></div></header>
+<div class="panel">
+<div class="between"><b id="timeLabel"></b><span id="arrival"></span></div>
+<div class="controls">
+<button id="play">Play</button><button id="prev">← Back</button><button id="next">Next →</button>
+<button id="shift">Next reversal</button><button id="different">Different actions</button><span id="time"></span>
+</div>
+<input type="range" id="position" min="0" value="0" aria-label="Decision number">
+<div class="muted">Before the decision, dots indicate the current signal and bars show queued vehicles. Outcomes below each choice include the next five seconds.</div>
+</div>
+<section>
+<article><div class="between"><select id="model" aria-label="DQN training checkpoint"></select><span class="choice" id="action0"></span></div><div id="detail0"></div></article>
+<article><div class="between"><select id="base" aria-label="Comparison controller"><option>Max-Queue</option><option>Fixed-Time</option></select><span class="choice" id="action1"></span></div><div id="detail1"></div></article>
+</section>
+<div class="panel">
+<div class="between"><b>Vehicles waiting after each decision</b><span id="key" class="muted"></span></div>
+<svg id="chart" viewBox="0 0 1000 132" role="img" aria-label="Queue totals for the two policies around the selected decision"></svg>
+<div class="muted">The vertical line marks the selected decision. Dashed lines indicate demand reversals for analysis only. The controller sees past arrivals.</div>
+</div>
+<footer id="about"></footer>
+</main>
+<script>
+const data=__RECORDS__;
+const el=id=>document.getElementById(id), models=Object.keys(data.controllers).filter(k=>k.startsWith('DQN'));
+const n=data.arrivals.length, pos=el('position');
+pos.max=n-1;
+for(const name of models) el('model').add(new Option('DQN · '+Number(name.slice(4)).toLocaleString('en-US')+' steps', name));
+el('model').value=models[models.length-1];
+const f=x=>x.toLocaleString('en-US'), sum=q=>q[0]+q[1], streams=()=>[el('model').value,el('base').value].map(k=>data.controllers[k]);
+const colors=['#00796c','#b85b24'];
+const about='Recorded greedy policies · Training seed '+data.train+' · Test seed '+data.test+'. ';
+el('about').textContent=about+'The network estimates discounted return with rewards divided by 50. It picks the higher legal Q-value. The raw reward is the negative number of vehicle-seconds spent waiting this interval. Cumulative delay includes all elapsed intervals. This example illustrates individual decisions. The report compares averages across seeds.';
+function card(id,r,scale){
+ const lanes=r.q.map((q,i)=>'<div class="lane"><span><i class="light '+(i===r.direction?'go':'')+'"></i>'+['NS','EW'][i]+'</span><div class="strip"><div class="fill" style="width:'+100*q/scale+'%"></div></div><b>'+q+'</b></div>').join('');
+ const choice=r.legal.every(Boolean)?'Both actions legal':(r.legal[0]?'Minimum green · Keep required':'Maximum green · Switch required');
+ const logic=r.values?r.values.map((v,i)=>['Keep','Switch'][i]+' '+(r.legal[i]?v.toFixed(3):'masked')).join('  /  '):
+ (el('base').value==='Max-Queue'?'Favor the longer queue and keep green on ties.':'Switch after 28 green seconds when legal.');
+ el('action'+id).textContent=r.action?'Switch':'Keep';
+ el('detail'+id).innerHTML=lanes+'<div class="muted">Recent arrivals · NS '+r.rates[0].toFixed(2)+' / EW '+r.rates[1].toFixed(2)+' veh/s<br>'+['NS','EW'][r.direction]+' green for '+r.green+' s · '+choice+'</div>'+
+ '<div class="box">'+(r.values?'Q estimates · ':'')+logic+'<div class="muted">'+(r.action?data.clearance+' s all-red, then ':'Keep ')+['NS','EW'][r.direction^r.action]+' green · '+sum(r.after)+' left in queue</div></div>'+
+ '<div class="metrics">'+[['Reward',r.reward],['Total delay (veh·s)',r.delay],['Served',r.served],['Switches',r.switches]].map(([k,v])=>'<div><small>'+k+'</small><b>'+f(v)+'</b></div>').join('')+'</div>';
+}
+function draw(){
+ const i=+pos.value, pair=streams(), scale=Math.max(12,...pair.flatMap(a=>a[i].q));
+ pair.forEach((a,j)=>card(j,a[i],scale));
+ el('time').textContent='Decision '+f(i+1)+' of '+f(n);
+ el('timeLabel').textContent='Simulated time '+f(i*data.seconds)+'–'+f((i+1)*data.seconds)+' s';
+ el('arrival').textContent='Arrivals during interval · NS '+data.arrivals[i][0]+'  /  EW '+data.arrivals[i][1];
+ el('prev').disabled=i===0; el('next').disabled=i===n-1;
+ el('key').innerHTML='<strong>━ DQN</strong> &nbsp; <b style="color:#b85b24">━ '+el('base').value+'</b>';
+ const a=Math.max(0,Math.min(i-50,n-101)),b=Math.min(n,a+101);
+ const lines=pair.map(arr=>arr.slice(a,b).map(r=>sum(r.after)));
+ const top=Math.max(5,Math.ceil(Math.max(...lines.flat())/5)*5);
+ const x=k=>40+920*(k-a)/Math.max(1,b-a-1), y=q=>103-88*q/top;
+ let s='';
+ for(const q of [top,0])s+='<path stroke="#cbd8dc" d="M40 '+y(q)+'H960"/><text x="4" y="'+(y(q)+4)+'" fill="#456">'+q+'</text>';
+ for(const k of data.shifts)if(k>=a&&k<b)s+='<path stroke="#668" stroke-dasharray="4 4" d="M'+x(k)+' 6V104"/>';
+ s+='<path stroke="#173649" d="M'+x(i)+' 6V104"/>';
+ lines.forEach((line,j)=>{s+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+line.map((q,k)=>x(a+k)+','+y(q)).join(' ')+'"/><circle fill="'+colors[j]+'" cx="'+x(i)+'" cy="'+y(line[i-a])+'" r="4"/>';});
+ for(const k of [a,b-1])s+='<text text-anchor="middle" x="'+x(k)+'" y="125" fill="#456">'+(k+1)+'</text>';
+ el('chart').innerHTML=s;
+}
+let timer;
+function pause(){clearInterval(timer);timer=null;el('play').textContent='Play';}
+function go(i){pos.value=i;draw();if(+pos.value===n-1)pause();}
+el('play').onclick=()=>{if(timer)return pause();if(+pos.value===n-1)go(0);el('play').textContent='Pause';timer=setInterval(()=>go(+pos.value+1),500);};
+el('prev').onclick=()=>go(+pos.value-1);el('next').onclick=()=>go(+pos.value+1);
+el('shift').onclick=()=>go(data.shifts.find(k=>k>+pos.value)??data.shifts[0]??0);
+function different(){const [l,r]=streams();for(let k=1;k<=n;k++){const j=(+pos.value+k)%n;if(l[j].action!==r[j].action)return go(j);}}
+el('different').onclick=different;pos.oninput=draw;el('model').onchange=draw;el('base').onchange=draw;
+draw();different();
+</script></html>

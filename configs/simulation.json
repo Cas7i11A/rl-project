@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "duration_s": 1800,
+  "fixed_green_s": 28,
+  "signal": {
+    "min_green_s": 10,
+    "max_green_s": 60,
+    "all_red_s": 2,
+    "arrival_window_s": 60
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "workload": "abrupt",
+  "method": "fixed",
+  "seed": 123,
+  "steps": 100000,
+  "shifts": [
+    50000
+  ],
+  "train": {
+    "avg_queue_veh": 6.67032,
+    "delay_veh_s": 3335160,
+    "avg_wait_s": 10.299850218495699,
+    "p95_wait_s": 24.0,
+    "throughput_veh": 323805,
+    "throughput_veh_h": 2331.396,
+    "switches": 25381,
+    "switches_h": 182.7432,
+    "unserved_veh": 2,
+    "post_delay_veh_s": 16498,
+    "post_avg_queue": 6.5992,
+    "adaptation_delta": -1.704
+  },
+  "evaluation": [
+    {
+      "seed": 9001,
+      "arrival_sha256": "fd2993c441948585612e11c76885744930fbb31ee9d745488ea0f4772c8ce3bb",
+      "avg_queue_veh": 5.79608,
+      "delay_veh_s": 72451,
+      "avg_wait_s": 8.944430723635465,
+      "p95_wait_s": 18.0,
+      "throughput_veh": 8098,
+      "throughput_veh_h": 2332.224,
+      "switches": 710,
+      "switches_h": 204.48,
+      "unserved_veh": 3,
+      "post_delay_veh_s": 14355,
+      "post_avg_queue": 5.742,
+      "adaptation_delta": 0.47760000000000036
+    },
+    {
+      "seed": 9002,
+      "arrival_sha256": "5702d250c1cf9caf380ce3345fb07a287cdb71391808e47f102d1fcd838592a7",
+      "avg_queue_veh": 5.74032,
+      "delay_veh_s": 71754,
+      "avg_wait_s": 8.935319042871386,
+      "p95_wait_s": 19.0,
+      "throughput_veh": 8024,
+      "throughput_veh_h": 2310.912,
+      "switches": 716,
+      "switches_h": 206.208,
+      "unserved_veh": 7,
+      "post_delay_veh_s": 13235,
+      "post_avg_queue": 5.294,
+      "adaptation_delta": -0.019999999999999574
+    },
+    {
+      "seed": 9003,
+      "arrival_sha256": "2566192801a4cec806bb3ebf5ad981ca9129b8a01173ed2a104ca35de85b08be",
+      "avg_queue_veh": 5.8636,
+      "delay_veh_s": 73295,
+      "avg_wait_s": 8.98883572567783,
+      "p95_wait_s": 19.0,
+      "throughput_veh": 8151,
+      "throughput_veh_h": 2347.488,
+      "switches": 706,
+      "switches_h": 203.328,
+      "unserved_veh": 5,
+      "post_delay_veh_s": 12934,
+      "post_avg_queue": 5.1736,
+      "adaptation_delta": -0.7936
+    }
+  ],
+  "arrival_sha256": "ed270824638cd0eecba97e023e2d7cafbf2121c426ddf499d9051ee46d50f760",
+  "device": "cpu",
+  "updates": 99000,
+  "training_s": 258.7224502149038,
+  "evaluation_s": 0.5220306739211082,
+  "decisions_s": 386.5145831640685,
+  "updates_s": 382.6494373324278,
+  "peak_rss_mib": 312.25,
+  "peak_cuda_allocated_mib": 0,
+  "peak_cuda_reserved_mib": 0
+}

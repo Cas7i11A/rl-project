@@ -1,0 +1,9 @@
+{
+  "checkpoints": [123, 124, 125, 126, 127],
+  "arrival_seeds": [3101, 3102, 3103, 3104, 3105],
+  "evaluation_seeds": [9101, 9102, 9103],
+  "decisions": 500,
+  "evaluation_decisions": 500,
+  "recent_decisions": 500,
+  "peak_probability": 0.5
+}

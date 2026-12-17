@@ -1,0 +1,101 @@
+{
+  "checkpoint": 125,
+  "traffic_seed": 3202,
+  "condition": "reversal",
+  "arrivals": "62ed38b898d2f3e3f3c11db74d3a482ff5a7d85f0f12e110d194801a31affdb5",
+  "tests": [
+    "ff1246b6ec0a06ba8a87ed0169d3aa105fa83a3508bc4c5a2356d637506a2792",
+    "b28988bc428cb1c99ef2246f5440094e7afb950fbdfbc0bc6532460d6019163c",
+    "d323a0a0d305e92eca52914715b868f08c58045a0747c9ec32b972b42ed5aeb0"
+  ],
+  "rows": [
+    {
+      "arm": "frozen",
+      "delay": 15610,
+      "queue": 6.244,
+      "switches": 141,
+      "served": 1608,
+      "updates": 0,
+      "draws": 0,
+      "fresh": 0,
+      "fresh_share": null,
+      "loss": null,
+      "decay": null,
+      "shift": 0.39353736051883864,
+      "test_delays": [
+        13935,
+        16156,
+        15654
+      ],
+      "test_queue": 6.099333333333333,
+      "changed": 0,
+      "probe_size": 669
+    },
+    {
+      "arm": "uniform",
+      "delay": 14721,
+      "queue": 5.8884,
+      "switches": 139,
+      "served": 1608,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 368,
+      "fresh_share": 0.0115,
+      "loss": 0.21044987939298151,
+      "decay": 0.0,
+      "shift": 0.39353736051883864,
+      "test_delays": [
+        13364,
+        15195,
+        15092
+      ],
+      "test_queue": 5.820133333333334,
+      "changed": 55,
+      "probe_size": 669
+    },
+    {
+      "arm": "fixed_matched",
+      "delay": 13868,
+      "queue": 5.5472,
+      "switches": 133,
+      "served": 1606,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 4303,
+      "fresh_share": 0.13446875,
+      "loss": 0.19597929328680036,
+      "decay": 11.726905434306675,
+      "shift": 0.39353736051883864,
+      "test_delays": [
+        12453,
+        14395,
+        15264
+      ],
+      "test_queue": 5.614933333333333,
+      "changed": 159,
+      "probe_size": 669
+    },
+    {
+      "arm": "adaptive_high",
+      "delay": 14875,
+      "queue": 5.95,
+      "switches": 137,
+      "served": 1607,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 4046,
+      "fresh_share": 0.1264375,
+      "loss": 0.1996790599822998,
+      "decay": 13.624959245422042,
+      "shift": 0.39353736051883864,
+      "test_delays": [
+        13244,
+        13928,
+        14749
+      ],
+      "test_queue": 5.589466666666667,
+      "changed": 131,
+      "probe_size": 669
+    }
+  ]
+}

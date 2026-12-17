@@ -1,0 +1,101 @@
+{
+  "checkpoint": 123,
+  "traffic_seed": 3203,
+  "condition": "reversal",
+  "arrivals": "35c93c5cc8417f125a0868d768f0d0dce3d40171e972cdb9277c69bcc6bc9588",
+  "tests": [
+    "ff1246b6ec0a06ba8a87ed0169d3aa105fa83a3508bc4c5a2356d637506a2792",
+    "b28988bc428cb1c99ef2246f5440094e7afb950fbdfbc0bc6532460d6019163c",
+    "d323a0a0d305e92eca52914715b868f08c58045a0747c9ec32b972b42ed5aeb0"
+  ],
+  "rows": [
+    {
+      "arm": "frozen",
+      "delay": 14898,
+      "queue": 5.9592,
+      "switches": 133,
+      "served": 1627,
+      "updates": 0,
+      "draws": 0,
+      "fresh": 0,
+      "fresh_share": null,
+      "loss": null,
+      "decay": null,
+      "shift": 0.4264421630198976,
+      "test_delays": [
+        12490,
+        14065,
+        14140
+      ],
+      "test_queue": 5.426,
+      "changed": 0,
+      "probe_size": 670
+    },
+    {
+      "arm": "uniform",
+      "delay": 15228,
+      "queue": 6.0912,
+      "switches": 139,
+      "served": 1626,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 399,
+      "fresh_share": 0.01246875,
+      "loss": 0.19584405070543293,
+      "decay": 0.0,
+      "shift": 0.4264421630198976,
+      "test_delays": [
+        13635,
+        14923,
+        14984
+      ],
+      "test_queue": 5.8056,
+      "changed": 64,
+      "probe_size": 670
+    },
+    {
+      "arm": "fixed_matched",
+      "delay": 16571,
+      "queue": 6.6284,
+      "switches": 139,
+      "served": 1627,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 4194,
+      "fresh_share": 0.1310625,
+      "loss": 0.20497313788533206,
+      "decay": 11.726905434306675,
+      "shift": 0.4264421630198976,
+      "test_delays": [
+        13644,
+        15236,
+        15001
+      ],
+      "test_queue": 5.8508,
+      "changed": 76,
+      "probe_size": 670
+    },
+    {
+      "arm": "adaptive_high",
+      "delay": 14968,
+      "queue": 5.9872,
+      "switches": 141,
+      "served": 1626,
+      "updates": 500,
+      "draws": 32000,
+      "fresh": 4336,
+      "fresh_share": 0.1355,
+      "loss": 0.20730380386114122,
+      "decay": 14.993198979511604,
+      "shift": 0.4264421630198976,
+      "test_delays": [
+        13549,
+        14138,
+        15307
+      ],
+      "test_queue": 5.7325333333333335,
+      "changed": 28,
+      "probe_size": 670
+    }
+  ]
+}

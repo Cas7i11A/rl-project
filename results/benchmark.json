@@ -1,0 +1,200 @@
+{
+  "host": "ins081",
+  "python": "3.12.16",
+  "torch": "2.13.0+cu129",
+  "job": "14464635",
+  "device_name": "NVIDIA RTX A6000",
+  "config": {
+    "steps": 100000,
+    "seeds": [
+      123,
+      124,
+      125,
+      126,
+      127
+    ],
+    "evaluation_steps": 2500,
+    "evaluation_seeds": [
+      9001,
+      9002,
+      9003
+    ],
+    "window": 500,
+    "log_interval": 100,
+    "checkpoint_interval": 5000,
+    "replay": {
+      "short_steps": 60,
+      "long_steps": 600,
+      "fixed_decay": 3.0,
+      "min_decay": 0.0,
+      "max_decay": 8.0,
+      "noise_floor": 0.1,
+      "shift_scale": 0.6
+    },
+    "workloads": {
+      "abrupt": {
+        "rates": [
+          [
+            0.45,
+            0.2
+          ],
+          [
+            0.2,
+            0.45
+          ]
+        ],
+        "changes": [
+          0.5
+        ]
+      },
+      "recurring": {
+        "rates": [
+          [
+            0.45,
+            0.2
+          ],
+          [
+            0.2,
+            0.45
+          ]
+        ],
+        "changes": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      "stationary": {
+        "rates": [
+          [
+            0.325,
+            0.325
+          ]
+        ],
+        "changes": []
+      },
+      "surge": {
+        "rates": [
+          [
+            0.325,
+            0.325
+          ],
+          [
+            0.49,
+            0.35
+          ]
+        ],
+        "changes": [
+          0.4,
+          0.6
+        ]
+      }
+    },
+    "agent": {
+      "hidden_size": 64,
+      "learning_rate": 0.001,
+      "gamma": 0.99,
+      "batch_size": 64,
+      "capacity": 20000,
+      "learning_starts": 1000,
+      "target_interval": 500,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_decay_steps": 8000,
+      "gradient_clip": 10.0,
+      "huber_delta": 1.0,
+      "queue_scale": 20.0,
+      "rate_scale": 1.0,
+      "green_scale_s": 60.0,
+      "clearance_scale_s": 5.0,
+      "reward_divisor": 50.0
+    },
+    "signal": {
+      "min_green_s": 10,
+      "max_green_s": 60,
+      "all_red_s": 2,
+      "arrival_window_s": 60
+    }
+  },
+  "benchmarks": [
+    {
+      "device": "cpu",
+      "workers": 1,
+      "warmup_per_worker": 1100,
+      "steps_per_worker": 2000,
+      "elapsed_s": 2.595985089894384,
+      "with_startup_s": 15.15695121884346,
+      "decisions_s": 770.4204495571154,
+      "updates_s": 770.4204495571154,
+      "sum_peak_rss_mib": 647.6953125,
+      "sum_peak_cuda_reserved_mib": 0,
+      "sum_peak_cuda_allocated_mib": 0
+    },
+    {
+      "device": "cpu",
+      "workers": 2,
+      "warmup_per_worker": 1100,
+      "steps_per_worker": 2000,
+      "elapsed_s": 2.743380934931338,
+      "with_startup_s": 7.588702719658613,
+      "decisions_s": 1458.0548946258946,
+      "updates_s": 1458.0548946258946,
+      "sum_peak_rss_mib": 1296.05859375,
+      "sum_peak_cuda_reserved_mib": 0,
+      "sum_peak_cuda_allocated_mib": 0
+    },
+    {
+      "device": "cpu",
+      "workers": 4,
+      "warmup_per_worker": 1100,
+      "steps_per_worker": 2000,
+      "elapsed_s": 4.471175548154861,
+      "with_startup_s": 11.931850536260754,
+      "decisions_s": 1789.2386272557324,
+      "updates_s": 1789.2386272557324,
+      "sum_peak_rss_mib": 2592.484375,
+      "sum_peak_cuda_reserved_mib": 0,
+      "sum_peak_cuda_allocated_mib": 0
+    },
+    {
+      "device": "cuda",
+      "workers": 1,
+      "warmup_per_worker": 1100,
+      "steps_per_worker": 2000,
+      "elapsed_s": 3.801204764749855,
+      "with_startup_s": 9.905200400855392,
+      "decisions_s": 526.1489774365295,
+      "updates_s": 526.1489774365295,
+      "sum_peak_rss_mib": 1250.30859375,
+      "sum_peak_cuda_reserved_mib": 22.0,
+      "sum_peak_cuda_allocated_mib": 16.40087890625
+    },
+    {
+      "device": "cuda",
+      "workers": 2,
+      "warmup_per_worker": 1100,
+      "steps_per_worker": 2000,
+      "elapsed_s": 6.3715451010502875,
+      "with_startup_s": 11.613361069001257,
+      "decisions_s": 627.7912086568514,
+      "updates_s": 627.7912086568514,
+      "sum_peak_rss_mib": 2500.109375,
+      "sum_peak_cuda_reserved_mib": 44.0,
+      "sum_peak_cuda_allocated_mib": 32.8017578125
+    },
+    {
+      "device": "cuda",
+      "workers": 4,
+      "warmup_per_worker": 1100,
+      "steps_per_worker": 2000,
+      "elapsed_s": 10.605822536163032,
+      "with_startup_s": 18.978267415892333,
+      "decisions_s": 754.3026458081991,
+      "updates_s": 754.3026458081991,
+      "sum_peak_rss_mib": 5012.37890625,
+      "sum_peak_cuda_reserved_mib": 88.0,
+      "sum_peak_cuda_allocated_mib": 65.603515625
+    }
+  ]
+}

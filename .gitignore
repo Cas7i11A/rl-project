@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local reports and generated files
+/report/
+/traffic-replay-study.zip
+**/.suite.lock
+/results/quickstart/
+/results/full/
+/results/replay-demo/

@@ -1,0 +1,30 @@
+{
+  "scenarios": {
+    "balanced": [0.375, 0.375],
+    "imbalanced": [0.55, 0.20]
+  },
+  "train_seed": 123,
+  "train_steps": 10000,
+  "episode_s": 1000,
+  "evaluation_seeds": [42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+  "cpu_threads": 1,
+  "agent": {
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "gamma": 0.99,
+    "batch_size": 64,
+    "capacity": 20000,
+    "learning_starts": 1000,
+    "target_interval": 500,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 8000,
+    "gradient_clip": 10.0,
+    "huber_delta": 1.0,
+    "queue_scale": 20.0,
+    "rate_scale": 1.0,
+    "green_scale_s": 60.0,
+    "clearance_scale_s": 5.0,
+    "reward_divisor": 50.0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "host": "ins004",
+  "python": "3.9.18",
+  "job": "14466381",
+  "workers": 4,
+  "device": "cpu",
+  "gpu": null,
+  "methods": [
+    "uniform",
+    "fixed",
+    "adaptive"
+  ],
+  "workloads": [
+    "abrupt",
+    "recurring",
+    "stationary",
+    "surge"
+  ],
+  "pending_at_start": 60,
+  "finished": 60,
+  "remaining": 0,
+  "elapsed_s": 3923.2435544887558
+}

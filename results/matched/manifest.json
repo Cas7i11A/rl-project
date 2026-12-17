@@ -1,0 +1,152 @@
+{
+  "config": {
+    "steps": 100000,
+    "seeds": [
+      123,
+      124,
+      125,
+      126,
+      127
+    ],
+    "evaluation_steps": 2500,
+    "evaluation_seeds": [
+      9001,
+      9002,
+      9003
+    ],
+    "window": 500,
+    "log_interval": 100,
+    "checkpoint_interval": 5000,
+    "replay": {
+      "short_steps": 60,
+      "long_steps": 600,
+      "fixed_decay": 3.0,
+      "min_decay": 0.0,
+      "max_decay": 8.0,
+      "noise_floor": 0.1,
+      "shift_scale": 0.6
+    },
+    "workloads": {
+      "abrupt": {
+        "rates": [
+          [
+            0.45,
+            0.2
+          ],
+          [
+            0.2,
+            0.45
+          ]
+        ],
+        "changes": [
+          0.5
+        ]
+      },
+      "recurring": {
+        "rates": [
+          [
+            0.45,
+            0.2
+          ],
+          [
+            0.2,
+            0.45
+          ]
+        ],
+        "changes": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      "stationary": {
+        "rates": [
+          [
+            0.325,
+            0.325
+          ]
+        ],
+        "changes": []
+      },
+      "surge": {
+        "rates": [
+          [
+            0.325,
+            0.325
+          ],
+          [
+            0.49,
+            0.35
+          ]
+        ],
+        "changes": [
+          0.4,
+          0.6
+        ]
+      }
+    },
+    "agent": {
+      "hidden_size": 64,
+      "learning_rate": 0.001,
+      "gamma": 0.99,
+      "batch_size": 64,
+      "capacity": 20000,
+      "learning_starts": 1000,
+      "target_interval": 500,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_decay_steps": 8000,
+      "gradient_clip": 10.0,
+      "huber_delta": 1.0,
+      "queue_scale": 20.0,
+      "rate_scale": 1.0,
+      "green_scale_s": 60.0,
+      "clearance_scale_s": 5.0,
+      "reward_divisor": 50.0
+    },
+    "signal": {
+      "min_green_s": 10,
+      "max_green_s": 60,
+      "all_red_s": 2,
+      "arrival_window_s": 60
+    }
+  },
+  "design": {
+    "checkpoints": [
+      123,
+      124,
+      125,
+      126,
+      127
+    ],
+    "arrival_seeds": [
+      3201,
+      3202,
+      3203,
+      3204,
+      3205
+    ],
+    "evaluation_seeds": [
+      9201,
+      9202,
+      9203
+    ],
+    "decisions": 500,
+    "evaluation_decisions": 500,
+    "recent_decisions": 500,
+    "peak_probability": 0.5,
+    "calibration_share": 0.13351375
+  },
+  "high_decay": 27.724500928000314,
+  "snapshots": {
+    "123": "73376df3578ebfa021e91f9ef552277ff3b96f7a60433c69a53f2f2c46bc42ad",
+    "124": "775abca6b4656b26eb63660d50cb8776726b1eddbac5567061363f40c5af33d6",
+    "125": "533abc73c6a305f0dd0cd640c74bdecbf3168370dad63ed52ca76827272b7c97",
+    "126": "7c48dbfe86d4930c4c486d2a790a6cb112a12eb74f775608c7b7df89893046dc",
+    "127": "9a42fb2aa4b5217b9c073199e34b0873fd184ef6b86d8477779a3e3fd9724593"
+  },
+  "torch": "2.8.0+cpu",
+  "numpy": "1.26.4",
+  "matched_decay": 11.726905434306685
+}
